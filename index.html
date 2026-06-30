@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALAKALI AVTOTRANS SERVIS TURIZM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth; /* Silliq skroll o'tishi uchun */
+        }
+        body {
+            background-color: #050a12; /* BlackBlue fond */
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            background-color: #050a12;
+            color: #fff;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ffca28; /* Gulli yorqin sariq line */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo h1 {
+            font-size: 20px;
+            color: #ffca28;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .logo h1 span {
+            color: #f48fb1; /* Pushti gul rangi */
+            margin-left: 5px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffca28;
+        }
+
+        /* Til Tanlash Paneli */
+        .lang-switcher {
+            margin-left: 30px;
+            border-left: 2px solid #4db6ac; /* Firuza turizm rangi */
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .lang-btn {
+            color: #a0a0a0;
+            text-decoration: none;
+            margin-right: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .lang-btn:hover, .lang-btn.active {
+            color: #fff;
+        }
+        .lang-btn.active {
+            background-color: #ffca28;
+            color: #050a12;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(5, 10, 18, 0.85), rgba(5, 10, 18, 0.85)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Namangan Gullar Shahri Belgisi */
+        .flower-city-badge {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, rgba(244, 143, 177, 0.2), rgba(77, 182, 172, 0.2));
+            border: 1px solid rgba(244, 143, 177, 0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #f48fb1;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(244, 143, 177, 0.2);
+            animation: floatBadge 3s ease-in-out infinite;
+            z-index: 5;
+        }
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero h2 {
+            font-size: 44px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            max-width: 900px;
+            line-height: 1.3;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        .hero h2 span {
+            color: #4db6ac;
+            display: block;
+            font-size: 32px;
+            margin-top: 15px;
+            text-transform: none;
+            letter-spacing: 0.5px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            max-width: 700px;
+            color: #cbd5e1;
+            z-index: 2;
+        }
+        .cta-btn {
+            background-color: #ffca28;
+            color: #050a12;
+            padding: 15px 45px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: transform 0.3s, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 202, 40, 0.4);
+            z-index: 2;
+        }
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background-color: #f48fb1;
+            color: #fff;
+        }
+
+        /* Gul barglari tushish animatsiyasi */
+        .petal {
+            position: absolute;
+            background-color: #f48fb1;
+            border-radius: 150px 0px 150px 150px;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+            animation: fade 10s linear infinite, drop 10s linear infinite;
+        }
+        @keyframes fade {
+            0%, 90% { opacity: 0.6; }
+            100% { opacity: 0; }
+        }
+        @keyframes drop {
+            0% { transform: translate(0, -10%) rotate(0deg); }
+            100% { transform: translate(100px, 110vh) rotate(360deg); }
+        }
+
+        /* Avtobuslar Ko'rgazma Bo'limi */
+        .fleet-section {
+            padding: 80px 50px 40px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .fleet-section h3 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+        .bus-block {
+            display: flex;
+            background: rgba(11, 29, 58, 0.4);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .bus-image {
+            flex: 1.2;
+            min-height: 400px;
+            position: relative;
+        }
+        .bus-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 6px 15px;
+            font-weight: bold;
+            font-size: 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: #4db6ac;
+            color: #050a12;
+        }
+        .bus-info {
+            flex: 1;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .bus-info h4 {
+            font-size: 28px;
+            color: #ffca28;
+            margin-bottom: 5px;
+        }
+        .bus-class {
+            font-size: 14px;
+            color: #4db6ac;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .bus-info p {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .bus-specs {
+            list-style: none;
+        }
+        .bus-specs li {
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #a0a0a0;
+            display: flex;
+            align-items: center;
+        }
+        .bus-specs li::before {
+            content: "✔";
+            color: #4db6ac;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        /* Yo'nalishlar Bo'limi */
+        .tours-section {
+            padding: 60px 50px 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .tours-section h3 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+        .tour-card {
+            background: linear-gradient(135deg, rgba(11, 29, 58, 0.6), rgba(5, 10, 18, 0.8));
+            border: 1px solid rgba(77, 182, 172, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .tour-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffca28;
+        }
+        .tour-number {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            font-size: 90px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            line-height: 1;
+        }
+        .tour-card h4 {
+            font-size: 24px;
+            color: #ffca28;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tour-card p {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .tour-details {
+            list-style: none;
+        }
+        .tour-details li {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tour-details li::before {
+            content: "📍";
+        }
+
+        /* Afzalliklar qismi */
+        .features {
+            padding: 80px 50px;
+            text-align: center;
+            background: rgba(11, 29, 58, 0.2);
+        }
+        .features h3 {
+            font-size: 30px;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(11, 29, 58, 0.4);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border-top: 4px solid #4db6ac;
+            transition: transform 0.3s, border-top-color 0.3s;
+            text-align: left;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-top-color: #f48fb1;
+        }
+        .card h4 {
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 18px;
+        }
+        .card p {
+            color: #a0a0a0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Footer va Ijtimoiy Tarmoqlar */
+        footer {
+            background-color: #050a12;
+            color: #a0a0a0;
+            padding: 50px 50px 20px 50px;
+            border-top: 3px solid #f48fb1;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+        .footer-info h3, .footer-contact h3 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        
+        /* Ijtimoiy tarmoqlar bloklari dizayni */
+        .social-media-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .social-btn:hover {
+            transform: translateY(-3px);
+        }
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #24a1de);
+            box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
+        }
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            box-shadow: 0 4px 12px rgba(220, 39, 67, 0.3);
+        }
+
+        .phone-group {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .phone-link {
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            display: inline-block;
+            color: #ffca28;
+            transition: color 0.3s;
+        }
+        .phone-link:hover {
+            color: #f48fb1;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Mobil qurilmalar uchun moslashuvchanlik */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; flex-direction: column; gap: 15px; text-align: center; }
+            nav { justify-content: center; gap: 10px; }
+            nav a { margin-left: 10px; margin-right: 10px; }
+            .flower-city-badge { position: relative; top: 0; right: 0; margin-bottom: 15px; display: inline-block; }
+            .bus-block { flex-direction: column; }
+            .bus-image { min-height: 250px; }
+            .tours-grid { grid-template-columns: 1fr; }
+            .tour-card { padding: 25px; }
+            .social-media-group { justify-content: center; }
+            .lang-switcher { margin-left: 0; margin-top: 10px; border-left: none; padding-left: 0; }
+            .hero h2 { font-size: 26px; }
+            .hero h2 span { font-size: 18px; }
+            .hero p { font-size: 15px; }
+            .features, .fleet-section, .tours-section { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Malakali Avtotrans Servis<span>Turizm</span></h1>
+        </div>
+        <nav>
+            <a href="#" id="nav-home">Bosh sahifa</a>
+            <a href="#bizning-autopark" id="nav-fleet">Avtobuslar</a>
+            <a href="#yonalishlar" id="nav-tours">Yo'nalishlar</a>
+            <a href="#aloqa" id="nav-contact">Aloqa</a>
+            
+            <div class="lang-switcher">
+                <span class="lang-btn active" onclick="changeLanguage('uz', this)">UZ</span>
+                <span class="lang-btn" onclick="changeLanguage('ru', this)">RU</span>
+                <span class="lang-btn" onclick="changeLanguage('en', this)">EN</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero-container">
+        <div class="flower-city-badge" id="flower-badge">Namangan — Gullar Shahri 🌸</div>
+        <h2 id="hero-title">MALAKALI AVTOTRANS SERVIS TURIZM<span>O'zbekiston bo'ylab sayohat</span></h2>
+        <p id="hero-desc">Yangi va zamonaviy ANKAI premium avtobusimiz hamda milliy mehmondo'stligimiz bilan yurtimiz bo'ylab mukammal turlarni his eting.</p>
+        <a href="#aloqa" class="cta-btn" id="hero-btn">Biz bilan bog'laning</a>
+    </section>
+
+    <section class="fleet-section" id="bizning-autopark">
+        <h3 id="fleet-title">Bizning Zamonaviy Avtobusimiz</h3>
+        <div class="bus-block" id="ankai-bus">
+            <div class="bus-image">
+                <span class="badge">Premium Klass</span>
+                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=600" alt="Yashil Ankai Premium Avtobus">
+            </div>
+            <div class="bus-info">
+                <h4>ANKAI Premium</h4>
+                <div class="bus-class" id="ak-class">Premium Klass Xizmati</div>
+                <p id="ankai-desc">Katta guruhlar, delegatsiyalar va uzoq masofali premium sayohatlar uchun maxsus zavoddan keltirilgan yashil rangli zamonaviy avtobus. Yo'lovchilar uchun barcha sharoitlar eng yuqori darajada tashkil etilgan.</p>
+                <ul class="bus-specs">
+                    <li id="ak-s1">Keng va yumshoq VIP charm o'rindiqlar</li>
+                    <li id="ak-s2">Kuchli iqlim nazorati va lyuks konditsioner</li>
+                    <li id="ak-s3">Shaxsiy USB portlar va multimedia ekranlari</li>
+                    <li id="ak-s4">Maksimal xavfsizlik va keng hajmli yukxonalar</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="tours-section" id="yonalishlar">
+        <h3 id="tours-title">Sayohat Yo'nalishlarimiz</h3>
+        <div class="tours-grid">
+            <div class="tour-card">
+                <div class="tour-number">01</div>
+                <h4 id="t1-title">1. Namangan bo'ylab sayohat 🌸</h4>
+                <p id="t1-desc">Gullar shahri bo'lmish jannatmakon Namanganning eng so'lim bog'lari, zamonaviy ko'ngilochar maskanlari va tarixiy qadamjolariga unutilmas guruhli sayohatlar.</p>
+                <ul class="tour-details">
+                    <li id="t1-p1">Zahiriddin Muhammad Bobur nomidagi madaniyat va istirohat bog'i</li>
+                    <li id="t1-p2">Afsonalar vodiysi (Theme Park) va go'zal favvoralar</li>
+                    <li id="t1-p3">Namanganning mashhur gullar bayrami va ko'rgazmalari</li>
+                </ul>
+            </div>
+            <div class="tour-card">
+                <div class="tour-number">02</div>
+                <h4 id="t2-title">2. Vodiy bo'ylab sayohat 🏔</h4>
+                <p id="t2-desc">Farg'ona vodiysining uchta yirik viloyatini qamrab oluvchi, go'zal tabiat manzaralari va qadimgi hunarmandchilik markazlariga sayohat.</p>
+                <ul class="tour-details">
+                    <li id="t2-p1">Andijon — Bog'ishamol va qadimiy bozorlar</li>
+                    <li id="t2-p2">Farg'ona — Marg'ilon shoyi matolari va Qo'qon Xon o'rdasi</li>
+                    <li id="t2-p3">Chodak vodiysi va tog' bag'ridagi so'lim dam olish maskanlari</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h3 id="features-title">Gullar Shahri va Butun O'zbekiston Bo'ylab Bizni Tanlashadi</h3>
+        <div class="grid">
+            <div class="card">
+                <h4 id="f1-title">Doimiy Nazorat</h4>
+                <p id="f1-desc">Avtobusimiz har bir safardan oldin to'liq texnik ko'rikdan o'tkaziladi va toza holatda yo'lga chiqadi.</p>
+            </div>
+            <div class="card">
+                <h4 id="f2-title">Professional Xizmat</h4>
+                <p id="f2-desc">Ko'p yillik tajribaga ega haydovchilarimiz bilan sayohatingiz davomida yuqori darajadagi qulaylik va xavfsizlik.</p>
+            </div>
+            <div class="card">
+                <h4 id="f3-title">Katta Yo'nalishlar Tanlovi</h4>
+                <p id="f3-desc">Namangan bog'laridan tortib, qadimgi Samarqand, Buxoro va Xiva shaharlarigacha unutilmas maxsus turlar.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="aloqa">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Malakali Avtotrans Servis Turizm</h3>
+                <p id="footer-info-text">Gullar shahri Namangan va butun O'zbekiston bo'ylab professional turizm va ichki yo'lovchi tashish xizmatlari.</p>
+            </div>
+            <div class="footer-contact">
+                <h3 id="footer-contact-title">Mijozlar Uchun 24/7 Aloqa</h3>
+                <p id="footer-contact-desc">Sayohatlar yoki avtobus buyurtmasi uchun istalgan vaqtda bog'laning:</p>
+                
+                <div class="social-media-group">
+                    <a href="https://t.me/malakali_avtotrans" target="_blank" class="social-btn btn-telegram">
+                        <span>✈ Telegram</span>
+                    </a>
+                    <a href="https://instagram.com/malakali_turizm" target="_blank" class="social-btn btn-instagram">
+                        <span>📸 Instagram</span>
+                    </a>
+                </div>
+
+                <div class="phone-group">
+                    <a href="tel:+998913458811" class="phone-link">+998 99 345 88 11</a>
+                    <a href="tel:+998995113313" class="phone-link">+998 99 511 33 13</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Malakali Avtotrans Servis Turizm. Gullar shahri — Namangan. <span id="footer-rights">Barcha huquqlar himoyalangan.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Gul barglari tushish effekti
+        function createPetals() {
+            const hero = document.getElementById('hero-container');
+            for (let i = 0; i < 15; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                const size = Math.random() * 12 + 8;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.top = `${Math.random() * -20}%`;
+                petal.style.animationDelay = `${Math.random() * 8}s`;
+                petal.style.animationDuration = `${Math.random() * 6 + 6}s`;
+                hero.appendChild(petal);
+            }
+        }
+        window.onload = createPetals;
+
+        const translations = {
+            uz: {
+                navHome: "Bosh sahifa",
+                navFleet: "Avtobuslar",
+                navTours: "Yo'nalishlar",
+                navContact: "Aloqa",
+                flowerBadge: "Namangan — Gullar Shahri 🌸",
+                heroTitle: "MALAKALI AVTOTRANS SERVIS TURIZM<span>O'zbekiston bo'ylab sayohat</span>",
+                heroDesc: "Yangi va zamonaviy yashil Ankai premium avtobusimiz hamda milliy mehmondo'stligimiz bilan yurtimiz bo'ylab mukammal turlarni his eting.",
+                heroBtn: "Biz bilan bog'laning",
+                fleetTitle: "Bizning Zamonaviy Avtobusimiz",
+                akClass: "Premium Klass Xizmati",
+                ankaiDesc: "Katta guruhlar, delegatsiyalar va uzoq masofali premium sayohatlar... Yo'lovchilar uchun barcha sharoitlar eng yuqori darajada tashkil etilgan.",
+                toursTitle: "Sayohat Yo'nalishlarimiz",
+                t1Title: "1. Namangan bo'ylab sayohat 🌸",
+                t1Desc: "Gullar shahri bo'lmish jannatmakon Namanganning eng so'lim bog'lari, zamonaviy ko'ngilochar maskanlari va tarixiy qadamjolariga unutilmas guruhli sayohatlar.",
+                t1p1: "Zahiriddin Muhammad Bobur nomidagi madaniyat va istirohat bog'i",
+                t1p2: "Afsonalar vodiysi va go'zal favvoralar",
+                t1p3: "Namanganning mashhur gullar bayrami va ko'rgazmalari",
+                t2Title: "2. Vodiy bo'ylab sayohat 🏔",
+                t2Desc: "Farg'ona vodiysining uchta yirik viloyatini qamrab oluvchi, go'zal tabiat manzaralari va qadimgi hunarmandchilik markazlariga sayohat.",
+                t2p1: "Andijon — Bog'i Bobur va qadimiy bozorlar",
+                t2p2: "Farg'ona — Marg'ilon shoyi matolari va Qo'qon Xon o'rdasi",
+                t2p3: "Chodak vodiysi va tog' bag'ridagi so'lim dam olish maskanlari",
+                featuresTitle: "Gullar Shahri va Butun O'zbekiston Bo'ylab Bizni Tanlashadi",
+                f1Title: "Doimiy Nazorat",
+                f1Desc: "Avtobusimiz har bir safardan oldin to'liq texnik ko'rikdan o'tkaziladi va toza holatda yo'lga chiqadi.",
+                f2Title: "Professional Xizmat",
+                f2Desc: "Ko'p yillik tajribaga ega haydovchilarimiz bilan sayohatingiz davomida yuqori darajadagi qulaylik va xavfsizlik.",
+                f3Title: "Katta Yo'nalishlar Tanlovi",
+                f3Desc: "Namangan bog'laridan tortib, qadimgi Samarqand, Buxoro va Xiva shaharlarigacha unutilmas maxsus turlar.",
+                footerInfoText: "Gullar shahri Namangan va butun O'zbekiston bo'ylab professional turizm va ichki yo'lovchi tashish xizmatlari.",
+                footerContactTitle: "Mijozlar Uchun 24/7 Aloqa",
+                footerContactDesc: "Sayohatlar yoki avtobus buyurtmasi uchun istalgan vaqtda bog'laning:",
+                footerRights: "Barcha huquqlar himoyalangan."
+            },
+            ru: {
+                navHome: "Главная",
+                navFleet: "Автобусы",
+                navTours: "Маршруты",
+                navContact: "Контакты",
+                flowerBadge: "Наманган — Город Цветов 🌸",
+                heroTitle: "MALAKALI AVTOTRANS SERVIS TURIZM<span>Путешествия по Узбекистану</span>",
+                heroDesc: "Ощутите идеальные туры по всей стране на нашем современном зеленом автобусе Ankai Премиум-класса.",
+                heroBtn: "Свяжитесь с нами",
+                fleetTitle: "Наш Современный Автобус",
+                akClass: "Премиум Класс Обслуживания",
+                ankaiDesc: "Зеленый современный автобус премиум-класса, привезенный прямо с завода... Все условия для пассажиров на высшем уровне.",
+                toursTitle: "Наши Туристические Направления",
+                t1Title: "1. Путешествие по Намангану 🌸",
+                t1Desc: "Незабываемые групповые поездки по самым цветущим садам, современным паркам развлечений и историческим местам райского Намангана.",
+                t1p1: "Культурно-развлекательный парк имени Захириддина Мухаммеда Бабура",
+                t1p2: "Тематический парк и великолепные фонтаны",
+                t1p3: "Знаменитый Наманганский фестиваль цветов и выставки",
+                t2Title: "2. Путешествие по Долине 🏔",
+                t2Desc: "Тур, охватывающий три крупных региона Ферганской долины, с красивыми природными ландшафтами и древними центрами ремесел.",
+                t2p1: "Андижан — Парк Бабура и старинные базары",
+                t2p2: "Fергана — Маргиланский шелк и Дворец Худояр-хана в Коканде",
+                t2p3: "Долина Чадак и живописные курорты у подножия гор",
+                featuresTitle: "Нас выбирают в Городе Цветов и по всему Узбекистану",
+                f1Title: "Постоянный контроль",
+                f1Desc: "Наш автобус проходит полный технический осмотр перед каждой поездкой и отправляется в чистом виде.",
+                f2Title: "Профессиональный сервис",
+                f2Desc: "Высокий уровень комфорта и безопасности в пути с нашими опытными водителями.",
+                f3Title: "Большой выбор направлений",
+                f3Desc: "Незабываемые туры от садов Намангана до исторических Самарканда, Бухары и Хивы.",
+                footerInfoText: "Профессиональный туризм и пассажирские перевозки по всему Намангану и Узбекистану.",
+                footerContactTitle: "Круглосуточная связь 24/7",
+                footerContactDesc: "Свяжитесь с нами в любое время для заказа автобусов или туров:",
+                footerRights: "Все права защищены."
+            },
+            en: {
+                navHome: "Home",
+                navFleet: "Our Fleet",
+                navTours: "Routes",
+                navContact: "Contact",
+                flowerBadge: "Namangan — City of Flowers 🌸",
+                heroTitle: "MALAKALI AVTOTRANS SERVIS TURIZM<span>Travel Across Uzbekistan</span>",
+                heroDesc: "Experience perfect tours across the country with our modern Green Ankai Premium bus along with traditional hospitality.",
+                heroBtn: "Contact Us",
+                fleetTitle: "Our Modern Fleet",
+                akClass: "Premium Class Service",
+                ankaiDesc: "A modern green premium bus imported directly from the factory... All amenities are arranged to the highest level.",
+                toursTitle: "Our Travel Destinations",
+                t1Title: "1. Tour Around Namangan 🌸",
+                t1Desc: "Unforgettable group tours to the most beautiful gardens, modern amusement centers, and historical sites of Namangan - the City of Flowers.",
+                t1p1: "Zahiriddin Muhammad Babur Culture and Recreation Park",
+                t1p2: "Valley of Legends Theme Park and spectacular fountains",
+                t1p3: "Namangan's famous Flower Festival and grand exhibitions",
+                t2Title: "2. Tour Across Fergana Valley 🏔",
+                t2Desc: "A spectacular journey covering three major regions of the Fergana Valley, rich with stunning nature and ancient craft centers.",
+                t2p1: "Andijan — Babur Park and historic oriental bazaars",
+                t2p2: "Fergana — Margilan silk factories and Kokand Khan's Palace",
+                t2p3: "Chadak Valley and relaxing mountain resorts",
+                featuresTitle: "Chosen Across the City of Flowers and All of Uzbekistan",
+                f1Title: "Constant Control",
+                f1Desc: "Our bus undergoes a full technical inspection before every trip and departs in clean condition.",
+                f2Title: "Professional Service",
+                f2Desc: "Ensuring the highest standards of safety and comfort with our highly experienced drivers.",
+                f3Title: "Wide Range of Routes",
+                f3Desc: "Special custom tours from the flower gardens of Namangan to historic Samarkand, Bukhara, and Khiva.",
+                footerInfoText: "Professional tourism and passenger transportation services across Namangan and Uzbekistan.",
+                footerContactTitle: "24/7 Customer Support",
+                footerContactDesc: "Feel free to contact us anytime for bookings and travel planning:",
+                footerRights: "All rights reserved."
+            }
+        };
+
+        function changeLanguage(lang, element) {
+            document.getElementById('nav-home').innerText = translations[lang].navHome;
+            document.getElementById('nav-fleet').innerText = translations[lang].navFleet;
+            document.getElementById('nav-tours').innerText = translations[lang].navTours;
+            document.getElementById('nav-contact').innerText = translations[lang].navContact;
+            
+            document.getElementById('flower-badge').innerText = translations[lang].flowerBadge;
+            document.getElementById('hero-title').innerHTML = translations[lang].heroTitle;
+            document.getElementById('hero-desc').innerText = translations[lang].heroDesc;
+            document.getElementById('hero-btn').innerText = translations[lang].heroBtn;
+            
+            document.getElementById('fleet-title').innerText = translations[lang].fleetTitle;
+            document.getElementById('ak-class').innerText = translations[lang].akClass;
+            document.getElementById('ankai-desc').innerText = translations[lang].ankaiDesc;
+            
+            document.getElementById('tours-title').innerText = translations[lang].toursTitle;
+            document.getElementById('t1-title').innerText = translations[lang].t1Title;
+            document.getElementById('t1-desc').innerText = translations[lang].t1Desc;
+            document.getElementById('t1-p1').innerText = translations[lang].t1p1;
+            document.getElementById('t1-p2').innerText = translations[lang].t1p2;
+            document.getElementById('t1-p3').innerText = translations[lang].t1p3;
+            
+            document.getElementById('t2-title').innerText = translations[lang].t2Title;
+            document.getElementById('t2-desc').innerText = translations[lang].t2Desc;
+            document.getElementById('t2-p1').innerText = translations[lang].t2p1;
+            document.getElementById('t2-p2').innerText = translations[lang].t2p2;
+            document.getElementById('t2-p3').innerText = translations[lang].t2p3;
+            
+            document.getElementById('features-title').innerText = translations[lang].featuresTitle;
+            document.getElementById('f1-title').innerText = translations[lang].f1Title;
+            document.getElementById('f1-desc').innerText = translations[lang].f1Desc;
+            document.getElementById('f2-title').innerText = translations[lang].f2Title;
+            document.getElementById('f2-desc').innerText = translations[lang].f2Desc;
+            document.getElementById('f3-title').innerText = translations[lang].f3Title;
+            document.getElementById('f3-desc').innerText = translations[lang].f3Desc;
+            
+            document.getElementById('footer-info-text').innerText = translations[lang].footerInfoText;
+            document.getElementById('footer-contact-title').innerHTML = translations[lang].footerContactTitle;
+            document.getElementById('footer-contact-desc').innerText = translations[lang].footerContactDesc;
+            document.getElementById('footer-rights').innerText = translations[lang].footerRights;
+
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
